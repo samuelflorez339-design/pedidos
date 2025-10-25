@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Superenvíos de Colombia</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f5f6fa;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      color: #2f3640;
+    }
+
+    p {
+      margin: 5px 0 20px;
+      color: #718093;
+    }
+
+    .card {
+      background-color: #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+      width: 90%;
+      max-width: 450px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 18px;
+      margin-bottom: 15px;
+      color: #273c75;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 10px;
+      border: 1px solid #dcdde1;
+      border-radius: 6px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    button {
+      border: none;
+      padding: 10px 15px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .add-btn {
+      background-color: #0066ff;
+      color: white;
+    }
+
+    .add-btn:hover {
+      background-color: #0052cc;
+    }
+
+    .clear-btn {
+      background-color: #dcdde1;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      border-bottom: 1px solid #eee;
+      padding: 8px;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    th {
+      color: #2f3640;
+    }
+
+    td {
+      color: #353b48;
+    }
+
+    .empty {
+      text-align: center;
+      color: #999;
+      padding: 15px 0;
+    }
+
+    .delete-btn {
+      background-color: #ff4d4d;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 5px 10px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .delete-btn:hover {
+      background-color: #d63031;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>SUPERENVIOS DE COLOMBIA</h1>
+    <p>Trabajas en la mejor empresa de envío de toda Colombia</p>
+  </header>
+
+  <div class="card">
+    <h2>Nuevo envío</h2>
+    <input type="text" id="destinatario" placeholder="Nombre del destinatario">
+    <input type="text" id="direccion" placeholder="Calle, ciudad, país">
+    <textarea id="descripcion" placeholder="Contenido / observaciones"></textarea>
+
+    <div class="buttons">
+      <button class="add-btn" onclick="agregarEnvio()">Agregar envío</button>
+      <button class="clear-btn" onclick="limpiarFormulario()">Limpiar</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Lista de envíos</h2>
+    <table id="tablaEnvios">
+      <thead>
+        <tr>
+          <th>Destinatario</th>
+          <th>Dirección</th>
+          <th>Descripción</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="listaEnvios">
+        <tr class="empty"><td colspan="4">No hay envíos. Crea uno usando el formulario.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script>
+    function agregarEnvio() {
+      const destinatario = document.getElementById('destinatario').value.trim();
+      const direccion = document.getElementById('direccion').value.trim();
+      const descripcion = document.getElementById('descripcion').value.trim();
+      const tabla = document.getElementById('listaEnvios');
+
+      if (!destinatario || !direccion || !descripcion) {
+        alert('Por favor, completa todos los campos.');
+        return;
+      }
+
+      // Eliminar mensaje vacío si existe
+      const emptyRow = document.querySelector('.empty');
+      if (emptyRow) emptyRow.remove();
+
+      const fila = document.createElement('tr');
+      fila.innerHTML = `
+        <td>${destinatario}</td>
+        <td>${direccion}</td>
+        <td>${descripcion}</td>
+        <td><button class="delete-btn" onclick="eliminarEnvio(this)">Eliminar</button></td>
+      `;
+      tabla.appendChild(fila);
+      limpiarFormulario();
+    }
+
+    function limpiarFormulario() {
+      document.getElementById('destinatario').value = '';
+      document.getElementById('direccion').value = '';
+      document.getElementById('descripcion').value = '';
+    }
+
+    function eliminarEnvio(btn) {
+      const fila = btn.parentElement.parentElement;
+      fila.remove();
+
+      const tabla = document.getElementById('listaEnvios');
+      if (tabla.children.length === 0) {
+        const empty = document.createElement('tr');
+        empty.classList.add('empty');
+        empty.innerHTML = '<td colspan="4">No hay envíos. Crea uno usando el formulario.</td>';
+        tabla.appendChild(empty);
+      }
+    }
+  </script>
+</body>
+</html>
